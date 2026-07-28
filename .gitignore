@@ -1,0 +1,25 @@
+# Maven
+target/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# SonarLint
+.sonarlint/
+
+# Java
+bin/
+*.class
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.metadata
+.plugins
+SpringBootProjects/

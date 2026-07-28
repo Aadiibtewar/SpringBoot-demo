@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+	<bean
+	id = "orderService" class= "xmlBaseSpring.OrderService">
+	
+	<constructor-arg ref = "paymentService"><!--in ref we use the id of bean we want to inject  -->
+	</constructor-arg>
+	</bean>
+	
+	<bean
+	id = "paymentService" 
+	name="paymentWalaClass, payWalaClass" 
+	class = "xmlBaseSpring.PaymentService" ><!-- we can give multiple name to one bean  -->
+	<constructor-arg  value = "UPI"></constructor-arg>
+	</bean>
+	
+	<bean
+	id = "employee" class = "xmlBaseSpring.Employee">
+	<constructor-arg index="0" value="ram"/>
+	<constructor-arg index ="2" value="m" />
+	<constructor-arg name = "age" value = "23"
+ 	
+	></constructor-arg>
+	
+	</bean>
+	
+	<bean id="student" class= "xmlBaseSpring.Student"	>
+	<property name="name" value="Ravi"/>
+	<property name="age" value="18"/>
+	<property name="dept" value="comp"/>
+	<property name="paymentService" ref="paymentService"/>
+	
+	
+	
+	</bean>
+	
+</beans>
