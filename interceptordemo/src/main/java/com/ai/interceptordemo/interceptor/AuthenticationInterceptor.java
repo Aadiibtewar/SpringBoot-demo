@@ -1,0 +1,36 @@
+package com.ai.interceptordemo.interceptor;
+
+import java.io.IOException;
+
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException.Unauthorized;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@Component
+public class AuthenticationInterceptor implements HandlerInterceptor {
+
+	@Override
+	public boolean preHandle(HttpServletRequest request,HttpServletResponse response,Object handler) throws IOException {
+		
+		
+		String apiKey = request.getHeader("x-api-key");
+		
+		if(apiKey==null || !apiKey.equals("api123")) {
+			
+			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+			response.setContentType("application/json");
+			response.getWriter().write("""
+					{
+						"message":"Invalid or missing API key"
+					}
+					""");
+			
+			return false;
+		}
+		
+		return true;
+	}
+}
